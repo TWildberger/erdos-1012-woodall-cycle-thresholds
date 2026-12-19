@@ -1,0 +1,161 @@
+version: v0.4
+project:
+  name: 'Erdős Problem #1012 (JSP-000842): Edge Thresholds Forcing Long Cycles and Pancyclic Ranges — Ore (1961), Erdős (1962), Bondy (1971), and Woodall (1972)'
+  description: >-
+    Unconditional Lean 4.36.0 stock-Mathlib formalization of Erdős Problem #1012 (JSP-000842:
+    Edge Thresholds Forcing Long Cycles and Pancyclic Ranges), resolving f(k) = 1 across all
+    regimes and proving Woodall's full pancyclic-range theorem together with cut-vertex wedge
+    sharpness. Matches SimpleGraph.cycleLengths (from FormalConjecturesForMathlib) and
+    Erdos1012.edgeThreshold n k = binom(n - k - 1, 2) + binom(k + 2, 2) + 1 verbatim and proves
+    unconditionally:
+    (1) Erdos1012.erdos_1012.variants.woodall_pancyclic (Woodall 1972): for every k >= 0,
+    n >= 2k + 3, every n-vertex simple graph G with at least binom(n - k - 1, 2) + binom(k + 2, 2) + 1
+    edges contains a cycle of length l for every 3 <= l <= n - k, established via a self-contained
+    2-connected spine-stepping Menger bridge engine (TwoConnectedStepping.lean), Kopylov's alpha-core
+    disintegration circumference theorem (KopylovCircumference.lean), the Erdős–Gallai circumference
+    bound 2 * e(G) <= c * (n - 1), and Bondy's Hamiltonian chord-bijection and outside-cycle edge
+    pancyclicity theorems (BondyPancyclic.lean);
+    (2) Erdos1012.erdos_1012 (Erdős 1962 / Woodall 1972): for every k >= 0, n >= 1, and every
+    n-vertex simple graph G with at least edgeThreshold n k edges, n - k in G.cycleLengths
+    (vacuously for n <= k + 2, via the k' = n - k - 3 threshold-symmetry duality from Woodall's
+    theorem for k + 3 <= n <= 2k + 2, and directly for n >= 2k + 3);
+    (3) Erdos1012.erdos_1012.variants.ore (Ore 1961, k = 0) and
+    Erdos1012.erdos_1012.variants.bondy (Bondy 1971, k = 1); and
+    (4) Erdos1012.erdos_1012.variants.sharpness: explicit cut-vertex wedge construction
+    K_{n-k-1} wedge K_{k+2} on Fin n with binom(n - k - 1, 2) + binom(k + 2, 2) = edgeThreshold n k - 1
+    edges and no cycle of length n - k for every k >= 0 and n >= 2k + 3.
+  authors:
+  - Tyler Wildberger
+  license: Apache-2.0
+  responsible_maintainers:
+  - Tyler Wildberger
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - '05C38'
+  - '05C35'
+  - '05C45'
+  - '68V20'
+sources:
+- title: 'Sufficient conditions for circuits in graphs'
+  authors:
+  - D. R. Woodall
+  type: paper
+  relationship: formalizes
+  id: https://doi.org/10.1112/plms/s3-24.4.739
+  location: 'Proceedings of the London Mathematical Society (3) 24 (1972), 739-755'
+  note: >-
+    Proves that every n-vertex simple graph (n >= 2k + 3) with at least
+    binom(n - k - 1, 2) + binom(k + 2, 2) + 1 edges contains cycles of all lengths l in [3, n - k],
+    settling Erdős Problem #1012 with f(k) = 1 (Erdos1012.erdos_1012.variants.woodall_pancyclic,
+    Erdos1012.erdos_1012).
+- title: 'Remarks on a paper of Pósa'
+  authors:
+  - Paul Erdős
+  type: paper
+  relationship: formalizes
+  id: https://www.erdosproblems.com/1012
+  location: 'Magyar Tud. Akad. Mat. Kutató Int. Közl. 7 (1962), 227-229'
+  note: >-
+    Originates Erdős Problem #1012 on the threshold binom(n - k - 1, 2) + binom(k + 2, 2) + 1
+    forcing an (n - k)-cycle and constructs the cut-vertex wedge extremal family K_{n-k-1} wedge K_{k+2}
+    (Erdos1012.erdos_1012, Erdos1012.erdos_1012.variants.sharpness).
+- title: 'Arc coverings of graphs'
+  authors:
+  - Oystein Ore
+  type: paper
+  relationship: formalizes
+  id: https://doi.org/10.1007/BF02412090
+  location: 'Annali di Matematica Pura ed Applicata (4) 55 (1961), 315-321'
+  note: >-
+    Proves the k = 0 Hamiltonian cycle edge threshold binom(n - 1, 2) + 2
+    (Erdos1012.erdos_1012.variants.ore).
+- title: 'Large cycles in graphs'
+  authors:
+  - J. A. Bondy
+  type: paper
+  relationship: formalizes
+  id: https://doi.org/10.1016/0012-365X(71)90019-7
+  location: 'Discrete Mathematics 1 (1971/72), 121-132'
+  note: >-
+    Proves the k = 1 (n - 1)-cycle edge threshold binom(n - 2, 2) + 4 and outside-cycle edge
+    bounds relative to a maximum-length cycle (Erdos1012.erdos_1012.variants.bondy).
+- title: 'Pancyclic graphs I'
+  authors:
+  - J. A. Bondy
+  type: paper
+  relationship: formalizes
+  id: https://doi.org/10.1016/0095-8956(71)90016-5
+  location: 'Journal of Combinatorial Theory, Series B 11 (1971), 80-84'
+  note: >-
+    Establishes Hamiltonian pancyclicity whenever 4 * e(H) > c^2 via consecutive-vertex degree
+    sums and chord avoidance (BondyPancyclic.hamiltonian_pancyclic).
+- title: 'A theorem on paths in 2-connected graphs'
+  authors:
+  - G. N. Kopylov
+  type: paper
+  relationship: formalizes
+  id: https://mathscinet.ams.org/mathscinet-getitem?mr=465929
+  location: 'Doklady Akademii Nauk SSSR 234 (1977), 19-21 (Soviet Math. Dokl. 18 (1977), 593-596)'
+  note: >-
+    Introduces 2-connected alpha-core disintegration bounding edges of C_{>= m}-free graphs across
+    all n >= 2k + 3 (KopylovCircumference.circumference_ge_sub).
+status:
+  scope: >-
+    Complete unconditional proofs of Erdos1012.erdos_1012.variants.woodall_pancyclic,
+    Erdos1012.erdos_1012, Erdos1012.erdos_1012.variants.ore, Erdos1012.erdos_1012.variants.bondy,
+    and Erdos1012.erdos_1012.variants.sharpness over stock Mathlib v4.36.0 (0 sorrys, 0 custom
+    axioms, 0 native_decide).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini 3 Pro
+    framework: Google Antigravity
+    tool_setup: >-
+      Lean 4.36.0 stock-Mathlib formalization verified via compile-time Audit.lean axiom and
+      definition-prefix check plus external leanchecker --fresh Solution replay.
+fidelity:
+  divergences: []
+review:
+  status: >-
+    Reviewed for verbatim definition and theorem-signature alignment with Challenge.lean,
+    clean-room elementary graph-theoretic proofs over stock Mathlib v4.36.0, zero native_decide
+    hygiene, and standard axiom footprint [propext, Classical.choice, Quot.sound].
+  reviewers:
+  - Tyler Wildberger
+alignment:
+  namespace: Erdos1012
+  statements:
+  - source: 'Woodall (1972), Proc. London Math. Soc. (3) 24, Theorem 12 (pancyclic range [3, n - k])'
+    lean: Erdos1012.erdos_1012.variants.woodall_pancyclic
+    module: Solution
+    status: proved
+    note: Every n-vertex graph (n >= 2k + 3) with >= edgeThreshold n k edges contains C_l for all 3 <= l <= n - k.
+  - source: 'Erdős Problem #1012 (Erdős 1962 / Woodall 1972, complete f(k) = 1 resolution for all n >= 1)'
+    lean: Erdos1012.erdos_1012
+    module: Solution
+    status: proved
+    note: Every n-vertex graph (n >= 1) with >= edgeThreshold n k edges contains an (n - k)-cycle.
+  - source: 'Ore (1961), Ann. Mat. Pura Appl. (4) 55 (k = 0 Hamiltonian cycle edge threshold)'
+    lean: Erdos1012.erdos_1012.variants.ore
+    module: Solution
+    status: proved
+    note: Every n-vertex graph (n >= 1) with >= binom(n - 1, 2) + 2 edges contains a Hamiltonian cycle of length n.
+  - source: 'Bondy (1971), Discrete Math. 1 (k = 1 (n - 1)-cycle edge threshold)'
+    lean: Erdos1012.erdos_1012.variants.bondy
+    module: Solution
+    status: proved
+    note: Every n-vertex graph (n >= 1) with >= binom(n - 2, 2) + 4 edges contains a cycle of length n - 1.
+  - source: 'Erdős (1962) / Woodall (1972) cut-vertex wedge sharpness construction K_{n-k-1} wedge K_{k+2}'
+    lean: Erdos1012.erdos_1012.variants.sharpness
+    module: Solution
+    status: proved
+    note: Constructs an n-vertex graph (n >= 2k + 3) with edgeThreshold n k - 1 edges and no (n - k)-cycle.

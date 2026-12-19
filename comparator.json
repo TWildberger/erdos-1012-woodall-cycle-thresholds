@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos1012.erdos_1012.variants.woodall_pancyclic",
+    "Erdos1012.erdos_1012",
+    "Erdos1012.erdos_1012.variants.ore",
+    "Erdos1012.erdos_1012.variants.bondy",
+    "Erdos1012.erdos_1012.variants.sharpness"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
